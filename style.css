@@ -1,65 +1,108 @@
-*{
-    font-family: Inter, Arial;
-    box-sizing: border-box;
-}
-body{
-    background-color: hsl(0, 0%, 8%);
-    display: flex;
-    justify-content: center; /* Центрирует по горизонтали */
-    align-items: center;     /* Центрирует по вертикали */
-    min-height: 100vh;       /* Растягивает body на всю высоту экрана */
-    margin: 0;               /* Убираем стандартные отступы браузера */
-}
-.profile-card{
-    background-color: hsl(0, 0%, 12%);
-    width: 400px;
-    border-radius: 10px;
-    text-align: center;
-    padding: 40px 24px;
-    color: hsl(0, 0%, 100%);
-}
-.location{
-    height: 15px;
-    font-size: 14px;
-    margin-bottom: 24px;
-    color: hsl(75, 94%, 57%);
+/* Palette and type from style-guide.md. */
+:root {
+  --clr-green: hsl(75, 94%, 57%);
+  --clr-white: hsl(0, 0%, 100%);
+  --clr-grey-700: hsl(0, 0%, 20%);
+  --clr-grey-800: hsl(0, 0%, 12%);
+  --clr-grey-900: hsl(0, 0%, 8%);
+
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-card: 12px;
+  --radius-link: 8px;
 }
 
-.avatar-container{
-    display: flex;
-    margin: 0 auto;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    overflow: hidden;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-.name {
-    font-size: 24px;
-    padding: auto;
-    margin: 10px 0 0 0;
+body {
+  margin: 0;
+  padding: 1.5rem;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--clr-grey-900);
+  color: var(--clr-white);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
 }
-.social-links{
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    width: 100%;
-    background-color: transparent;
-    align-items: center
-}
-.social-link{
-  display: block;
-  background-color: #333333; /* Темно-серый фон */
-  color: white;
-  text-decoration: none;
-  padding: 12px;
-  border-radius: 8px;
-  font-weight: 700;
+
+.profile {
+  /* Fluid below the design width; the old fixed 400px overflowed a 375px phone
+     once body padding was taken into account. */
+  width: 100%;
+  max-width: 384px;
+  padding: 1.5rem;
+
+  background-color: var(--clr-grey-800);
+  border-radius: var(--radius-card);
   text-align: center;
-  width: 85%;
-  
 }
-.social-link:hover {
-  background-color: hsl(75, 94%, 57%); 
-  color: hsl(0, 0%, 12%);
+
+.profile__avatar {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile__name {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.profile__location {
+  /* No fixed height here: a longer location would have been clipped. */
+  margin: 0;
+  color: var(--clr-green);
+  font-weight: 700;
+}
+
+.profile__bio {
+  margin: 1.5rem 0;
+}
+
+.profile__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.profile__link {
+  display: block;
+  padding: 0.75rem;
+
+  background-color: var(--clr-grey-700);
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-link);
+  font-weight: 700;
+
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.profile__link:hover {
+  background-color: var(--clr-green);
+  color: var(--clr-grey-900);
+}
+
+/* Keyboard users need to see where they are; the hover style alone leaves
+   them navigating blind. */
+.profile__link:focus-visible {
+  outline: 2px solid var(--clr-green);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile__link {
+    transition: none;
+  }
 }

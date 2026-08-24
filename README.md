@@ -16,8 +16,10 @@ Build a dark-theme profile card — avatar, name, location, bio — above a stac
 
 ## Built with
 
-- Semantic HTML5
+- Semantic HTML5 — the links are a `<ul>` inside a labelled `<nav>`
 - CSS flexbox with `gap` for the link stack
+- CSS custom properties for the palette
+- Explicit `:focus-visible` states
 - Google Fonts (Inter)
 
 ## What I learned
@@ -38,9 +40,13 @@ The takeaway: when a font "doesn't apply", check what the stylesheet request act
 
 I also stopped spacing the links with `margin-bottom` on each item and used `gap` on the flex container — one declaration instead of a rule plus a `:last-child` exception.
 
-## Continued development
+## Going back over it
 
-The hover states work with a mouse but the focus ring is the browser default. Adding an explicit `:focus-visible` style would make the card usable from the keyboard, which is the next thing I want to get into the habit of doing by default.
+The links are a list of links, so they are marked up as one now — a `<ul>` inside a `<nav aria-label="Social links">` rather than five `<a>`s in a `<div>`. A screen reader announces "list, 5 items" instead of dropping the user into an undifferentiated run of links.
+
+Each link also has an explicit `:focus-visible` ring. Previously only the hover state was styled, which meant a keyboard user tabbing through the card had no idea where they were.
+
+Two smaller things: `.location` carried a fixed `height: 15px`, which would have clipped a longer location outright, and `.name` had `padding: auto` — not a real value, silently ignored by every browser.
 
 ## Links
 
