@@ -64,3 +64,6 @@ pnpm-debug.log*
 .parcel-cache/
 .turbo/
 *.local
+
+# graphify knowledge graph (regenerate with: graphify update .)
+graphify-out/
